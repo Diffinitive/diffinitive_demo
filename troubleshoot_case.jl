@@ -39,25 +39,14 @@ function fullapply1!(Au, A, u)
 end
 
 
+############################
+
+
+LazyTensors.apply(Δ,u,10,10)
+
+@edit LazyTensors.apply(Δ,u,10,10)
+
 @code_warntype LazyTensors.apply(Δ,u,10,10)
 
 
-
-# @benchmark fullapply1!($ü, $Δ, $u)
-
-
-
-function LazyTensors.apply(tmBinOp::TensorSum{T,R,D}, v::AbstractArray{<:Any,D}, I::Vararg{Any,R}) where {T,R,D}
-    Base.@constprop :aggressive
-    return sum(tmBinOp.tms) do tm
-        LazyTensors.apply(tm,v,I...)
-    end
-end
-
-
-
-function LazyTensors.apply(tmBinOp::TensorSum{T,R,D}, v::AbstractArray{<:Any,D}, I::Vararg{Any,R}) where {T,R,D}
-    return sum(tmBinOp.tms) do tm
-        LazyTensors.apply(tm,v,I...)
-    end
-end
+@benchmark fullapply1!($ü, $Δ, $u)
