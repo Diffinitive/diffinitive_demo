@@ -43,6 +43,9 @@ begin
 	using SparseArrays
 end
 
+# ╔═╡ ab2fed8f-9869-4f14-8d42-8f56b5c254df
+using TiledIteration
+
 # ╔═╡ 7fe19dc3-8c4a-4722-8c4e-ab4f6892bebb
 md"""
 # Diffinitive.jl demo
@@ -503,13 +506,39 @@ begin
 	end
 end
 
+# ╔═╡ d0ac23fa-260b-4d21-b5c2-06a2e817eba9
+u2 = let
+	Δt = 0.5*min_spacing(g)
+	N = 1200
+
+	ts = (0:N)*Δt
+
+	u2 = Vector{Matrix{Float64}}(undef, N+1)
+	
+	u2[1] = u₀
+	u2[2] = u₀ + Δt*u̇₀
+
+	Luₙ = copy(u₀)
+	for n ∈ 2:N
+		u2[n+1] = similar(u₀)
+		u2[n+1] .= 2u2[n] - u2[n-1] + Δt^2*L*u2[n]
+
+		for bid ∈ (b_surface, b_left, b_right)
+			Is = boundary_indices(g, bid)
+			u2[n+1][Is] .= 0.
+		end
+	end
+
+	u2
+end
+
 # ╔═╡ b160165e-6f2a-4346-81a8-29c5f7d23e53
 n_anim, fig_solution = let
 	DMExt = Base.get_extension(Diffinitive, :DiffinitiveMakieExt)
 	
 	n = Observable(1)
 
-	uₙ = @lift u[$n]
+	uₙ = @lift u2[$n]
 
 	fig = Figure(size=(900,400))
 	ax = Axis(fig[1,1];
@@ -639,10 +668,16 @@ end
 v₀ = copy(u₀);
 
 # ╔═╡ 656f21a7-85b6-40c2-b84b-4f86bac7e630
-@benchmark fullapply1!($v₀, $Δ, $u₀)
+@benchmark fullapply1!($v₀, $L, $u₀)
+
+# ╔═╡ 1d4d59bc-14f2-40f4-aba0-66106a9a22ee
+@benchmark mul!($(reshape(v₀,:)), $L̃, $(reshape(u₀,:)))
 
 # ╔═╡ 18b5a43c-9e01-45a4-9daf-b4e1e3ed3b1b
-@benchmark fullapply2!($v₀, $Δ, $u₀)
+@benchmark fullapply2!($v₀, $L, $u₀)
+
+# ╔═╡ 6923da95-3d4a-4525-9b6d-0ee2089df87c
+L
 
 # ╔═╡ Cell order:
 # ╟─7fe19dc3-8c4a-4722-8c4e-ab4f6892bebb
@@ -694,11 +729,12 @@ v₀ = copy(u₀);
 # ╟─f29d3fe6-10ac-4af4-9162-c884d8899c34
 # ╠═fefb611d-d89a-44ea-a29e-49ab734d9519
 # ╠═9057d18f-7d48-4c43-be92-c0c0e5bb5146
+# ╠═d0ac23fa-260b-4d21-b5c2-06a2e817eba9
 # ╟─9e11a227-2aca-4c44-bb56-a914ae2a3a34
 # ╟─da7cb259-0ae6-406c-9972-632e1fb71f0d
 # ╟─6e84cdb8-eebc-47e1-8890-ff6a0fac8a7f
-# ╟─bd79c82f-64d0-473b-9be6-a3db3cee78e3
-# ╟─b160165e-6f2a-4346-81a8-29c5f7d23e53
+# ╠═bd79c82f-64d0-473b-9be6-a3db3cee78e3
+# ╠═b160165e-6f2a-4346-81a8-29c5f7d23e53
 # ╠═052455c2-0b96-460e-8d66-ae188918b54d
 # ╟─cd6affc4-1926-4e4f-a850-47ebc048784f
 # ╟─d0d05031-b49f-4f59-8de9-9213d038a00a
@@ -719,6 +755,9 @@ v₀ = copy(u₀);
 # ╠═482a9c45-678f-48e4-aa10-2f0b5110dc9e
 # ╠═0ded4125-24d8-47c3-8790-a8a044c3f14c
 # ╠═a5171d1a-a6f9-4a57-a28b-5b029b33174a
+# ╠═ab2fed8f-9869-4f14-8d42-8f56b5c254df
 # ╠═e6b7b20a-d51b-460e-b4b5-783a4b46da85
 # ╠═656f21a7-85b6-40c2-b84b-4f86bac7e630
+# ╠═1d4d59bc-14f2-40f4-aba0-66106a9a22ee
 # ╠═18b5a43c-9e01-45a4-9daf-b4e1e3ed3b1b
+# ╠═6923da95-3d4a-4525-9b6d-0ee2089df87c
