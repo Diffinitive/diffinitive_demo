@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v0.20.21
+# v1.0.3
 
 using Markdown
 using InteractiveUtils
@@ -424,6 +424,7 @@ g = let
 	equidistant_grid(chart, 400,60)
 
 	# equidistant_grid((0,-1),(10,0), 100, 15)
+	# equidistant_grid((0,-1),(10,0), 400, 60)
 	# equidistant_grid(0,10, 100)
 end
 
@@ -584,9 +585,6 @@ if animate > 0
 	end
 end
 
-# ╔═╡ 7c0b94c4-df23-4381-adf0-441df644fd5e
-
-
 # ╔═╡ e3c3dd63-beff-4204-9524-56219b75067d
 let
 	xs = range(0,10,200)
@@ -654,9 +652,6 @@ LazyTensors.apply(Δ,u₀,10,10)
 # ╔═╡ 482a9c45-678f-48e4-aa10-2f0b5110dc9e
 # @code_warntype LazyTensors.apply(Δ,u₀,10,10)
 
-# ╔═╡ 0ded4125-24d8-47c3-8790-a8a044c3f14c
-
-
 # ╔═╡ a5171d1a-a6f9-4a57-a28b-5b029b33174a
 function fullapply2!(Au, A, u)
 	for I ∈ CartesianIndices(Au)
@@ -675,9 +670,6 @@ v₀ = copy(u₀);
 
 # ╔═╡ 18b5a43c-9e01-45a4-9daf-b4e1e3ed3b1b
 @benchmark fullapply2!($v₀, $L, $u₀)
-
-# ╔═╡ 6923da95-3d4a-4525-9b6d-0ee2089df87c
-L
 
 # ╔═╡ Cell order:
 # ╟─7fe19dc3-8c4a-4722-8c4e-ab4f6892bebb
@@ -735,13 +727,12 @@ L
 # ╟─6e84cdb8-eebc-47e1-8890-ff6a0fac8a7f
 # ╠═bd79c82f-64d0-473b-9be6-a3db3cee78e3
 # ╠═b160165e-6f2a-4346-81a8-29c5f7d23e53
-# ╠═052455c2-0b96-460e-8d66-ae188918b54d
+# ╟─052455c2-0b96-460e-8d66-ae188918b54d
 # ╟─cd6affc4-1926-4e4f-a850-47ebc048784f
 # ╟─d0d05031-b49f-4f59-8de9-9213d038a00a
 # ╟─9fbb9753-4ca6-4095-a3c9-b9ed0b98aa5a
 # ╠═b1a9bb25-e1f2-4142-854e-419ab3d1b0a1
 # ╠═18659bfe-03ec-4fc0-8a28-a11ef6f382b5
-# ╠═7c0b94c4-df23-4381-adf0-441df644fd5e
 # ╠═e3c3dd63-beff-4204-9524-56219b75067d
 # ╟─ba9a5f3c-116f-11f1-9e9b-95257ff43cba
 # ╠═70441495-6903-4929-a322-90419ff19042
@@ -753,11 +744,9 @@ L
 # ╠═81d57b0f-1482-43a8-93a3-19d014c09952
 # ╠═d667457d-1ed3-4acd-8a9c-864be22c18a8
 # ╠═482a9c45-678f-48e4-aa10-2f0b5110dc9e
-# ╠═0ded4125-24d8-47c3-8790-a8a044c3f14c
 # ╠═a5171d1a-a6f9-4a57-a28b-5b029b33174a
 # ╠═ab2fed8f-9869-4f14-8d42-8f56b5c254df
 # ╠═e6b7b20a-d51b-460e-b4b5-783a4b46da85
 # ╠═656f21a7-85b6-40c2-b84b-4f86bac7e630
 # ╠═1d4d59bc-14f2-40f4-aba0-66106a9a22ee
 # ╠═18b5a43c-9e01-45a4-9daf-b4e1e3ed3b1b
-# ╠═6923da95-3d4a-4525-9b6d-0ee2089df87c
